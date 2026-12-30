@@ -10,8 +10,6 @@ def linear(input: np.ndarray, weight: np.ndarray, bias: np.ndarray | None = None
     Returns:
         output with shape (batch_size, out_features)
     """
-    input = np.asarray(input)
-    weight = np.asarray(weight)
     if bias is None:
         bias = np.array([0])
     output = np.float32(input@weight.T + bias)
