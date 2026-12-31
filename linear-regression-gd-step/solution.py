@@ -14,13 +14,12 @@ def gd_step(
     Returns:
         updated_weight, updated_bias
     """
-    new_weight = weight - lr*grad_weight
+    new_weight = weight - lr * grad_weight
     if bias is None:
-        new_bias = -lr*grad_bias if grad_bias is not None else None
+        new_bias = None
+    elif grad_bias is None:
+        new_bias = bias
     else:
-        if grad_bias is None:
-            new_bias = bias
-        else:
-            new_bias = bias - lr*grad_bias
+        new_bias = bias - lr * grad_bias
 
     return new_weight, new_bias
